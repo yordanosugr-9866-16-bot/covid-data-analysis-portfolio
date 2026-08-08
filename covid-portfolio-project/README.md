@@ -11,6 +11,7 @@ through three different toolsets, with headline numbers cross-checked across all
 | [`sql/`](./sql) | SQL exploration: 14 queries against a SQLite DB built from the raw data | Joins, CTEs, window functions, temp tables, views |
 | [`excel/`](./excel) | A formula-driven Excel dashboard (KPI cards + 4 charts) | SUMIF/MAXIFS, RANK, INDEX/MATCH, pivot-style summaries |
 | [`notebook/`](./notebook) | A pandas/matplotlib/seaborn notebook with narrative analysis | Data cleaning, EDA, visualization, critical interpretation |
+| [`powerbi/`](./powerbi) | Star-schema data + a full build guide with DAX measures | Data modeling, DAX, interactive dashboards |
 
 ## Headline numbers (consistent across all three)
 - Global cumulative cases: **150,574,977**
