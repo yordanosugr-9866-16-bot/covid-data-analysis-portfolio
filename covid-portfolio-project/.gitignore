@@ -1,0 +1,6 @@
+# Derived/generated files not needed in version control
+covid.db
+*.pyc
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
