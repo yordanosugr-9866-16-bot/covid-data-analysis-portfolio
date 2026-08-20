@@ -1,13 +1,13 @@
-# COVID-19 Data Exploration — SQL Portfolio Project
+# COVID-19 Data Explorat - SQL Portfolio Project
 
 **Data source:** Our World in Data (OWID), via `CovidDeaths` and `CovidVaccinations`
 **Coverage:** 2020-01-01 through 2021-04-30, 219 countries/territories
 **Tools:** SQL (SQLite), joins, CTEs, window functions, temp tables, views
 
 ## Files
-- `covid_analysis.sql` — the full set of exploration queries, in order, with comments
-- `covid.db` — SQLite database with both tables loaded, ready to query
-- This README — write-up of the approach and headline findings
+- `covid_analysis.sql` - the full set of exploration queries, in order, with comments
+- `covid.db` - SQLite database with both tables loaded, ready to query
+- This README - write-up of the approach and headline findings
 
 ## Approach
 
@@ -20,7 +20,7 @@ is `NULL` and `location` is a continent name (or `World`, `European Union`,
 `International`). All country-level queries filter with `WHERE continent IS NOT NULL`
 to avoid double-counting; continent-level queries are built up from country totals
 directly rather than trusting the rollup rows (see query #6's comment for why a naive
-`GROUP BY continent` is misleading here — a nice thing to point out in an interview,
+`GROUP BY continent` is misleading here - a nice thing to point out in an interview,
 since it shows you check your own numbers rather than just trusting `GROUP BY`).
 
 The query file walks through, in increasing complexity:
@@ -31,7 +31,7 @@ The query file walks through, in increasing complexity:
 5. Continent-level rollups (with the correction above)
 6. Global daily and cumulative totals
 7. A join across both tables with a **window function** (running total of vaccinations)
-8. The same logic wrapped in a **CTE**, a **temp table**, and a **view** — three ways
+8. The same logic wrapped in a **CTE**, a **temp table**, and a **view** - three ways
    of doing the same calculation, useful for showing you know when to reach for each
 9. Leaderboard of vaccination rollout by country as of the last date recorded
 
@@ -41,17 +41,17 @@ The query file walks through, in increasing complexity:
   → a global case fatality rate of **2.11%**.
 - **Highest infection rate relative to population**: Andorra (17.1% of its population
   infected), followed by Montenegro (15.5%) and Czechia (15.2%). Small, densely
-  reported countries dominate this list — worth flagging that population size distorts
+  reported countries dominate this list - worth flagging that population size distorts
   per-capita rankings for very small nations.
 - **Highest absolute death toll**: United States (576,232), Brazil (403,781), Mexico
   (216,907), India (211,853), United Kingdom (127,775).
 - **Continent death totals** (corrected for the rollup quirk above): Europe leads with
-  ~1.02M deaths, ahead of North America (~848K) and South America (~672K) — this
+  ~1.02M deaths, ahead of North America (~848K) and South America (~672K) - this
   ordering flips versus a naive query, which is exactly the kind of check worth
   narrating in an interview.
 - **Vaccination rollout leaders** (fully vaccinated % of population, as of each
   country's latest reported date): Gibraltar (97.5%), Seychelles (60.2%), Israel
-  (58.8%) — all small/early-access populations, well ahead of larger countries like
+  (58.8%) - all small/early-access populations, well ahead of larger countries like
   the US (30.3%) at the same point in the timeline.
 
 ## Suggested next steps
